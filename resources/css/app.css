@@ -25,7 +25,7 @@ body, html {
 	position: fixed;
 	top: 60px;
 
-	padding: 0 5vw 0 2vw;
+	padding: 0 5vw 0 100px;
 	font-family: Roboto, Helvetica, Arial, Sans-Serif;
 	font-weight:bold;
 
@@ -41,6 +41,55 @@ body, html {
     display:block;
     transition:opacity 1s;
 }
+
+.loading p {
+    margin: 1em 0;
+}
+
+.loading.active::before {
+	content: '';
+	position: absolute;
+	left: 15px;
+	bottom: 1em;
+	width: 45px;
+	height: 40px;
+	background:
+		linear-gradient(to top, #8B4513 0%, #8B4513 30%, transparent 30%),
+		linear-gradient(to top, transparent 30%, #2d5016 30%, #2d5016 100%);
+	background-size: 25% 100%, 50% 100%;
+	background-position: 40% 100%, 35% 100%;
+	background-repeat: no-repeat;
+	animation: treeGrow 3s ease-out infinite;
+}
+
+.loading.active::after {
+	content: '';
+	position: absolute;
+	left: 60px;
+	bottom: 1em;
+	width: 40px;
+	height: 35px;
+	background:
+		linear-gradient(to top, #8B4513 0%, #8B4513 35%, transparent 35%),
+		linear-gradient(to top, transparent 35%, #3d6b1f 35%, #3d6b1f 100%);
+	background-size: 22% 100%, 45% 100%;
+	background-position: 42% 100%, 37% 100%;
+	background-repeat: no-repeat;
+	animation: treeGrow 3s ease-out 0.6s infinite;
+}
+
+@keyframes treeGrow {
+	0%, 100% {
+		transform: scaleY(0);
+		transform-origin: bottom;
+		opacity: 0.3;
+	}
+	50% {
+		transform: scaleY(1);
+		opacity: 1;
+	}
+}
+
 
 .filter-control-holder {
     position:absolute;
