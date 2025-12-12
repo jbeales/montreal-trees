@@ -42,22 +42,7 @@ class TreeApi extends Controller
             ];
         }
 
-        $substitutions = [];
-        foreach( $points as $point ) {
-            $substitutions[] = floatval($point[1]);
-            $substitutions[] = floatval($point[0]);
-        }
-
-        // Add the first point as the last to close the polygon.
-        $substitutions[] = floatval($points[0][1]);
-        $substitutions[] = floatval($points[0][0]);
-
-        $geomtext = sprintf(
-            'POLYGON((%F %F, %F %F, %F %F, %F %F, %F %F))',
-            ...$substitutions
-        );
-
-        $trees = Tree::whereRaw(sprintf("ST_Within(location, ST_GeomFromText('%s', 4326))", $geomtext))->get();
+        $trees = Tree::withinBounds($points)->get();
 
 
         return new TreeResourceCollection($trees);

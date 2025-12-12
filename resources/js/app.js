@@ -70,7 +70,9 @@
 		if( typeof previousBounds === 'undefined') {
 			previousBounds = bounds;
 		}
+        stopLoading();
 
+        console.log('map idle');
 		console.log(calculateAreaDiff(bounds, previousBounds));
 
 		// if area is 10% different from currentArea
@@ -81,7 +83,7 @@
 				calculateCenterDiff(bounds, previousBounds) > 20 ||
 				!hasSomeTrees
 			) &&
-			evt.target.getZoom() > 14
+			evt.target.getZoom() > 10
 		) {
 			previousBounds = bounds;
 			hasSomeTrees = true;
@@ -90,7 +92,7 @@
 	});
 
     map.on('sourcedataloading', startLoading);
-    map.on('sourcedata', stopLoading);
+
 
     function initialize() {
         if(!initialized) {
@@ -102,6 +104,7 @@
 
 
 	function getTreesForBounds(bounds) {
+        startLoading();
 
 		if(map.getLayer('trees')) {
 			map.removeLayer('trees');
@@ -126,7 +129,7 @@
                     14, 1,
                     22, 30,
                 ],
-				"circle-color": "#00FF00"
+				"circle-color": "#00DD80"
 			}
 		});
 
@@ -156,6 +159,9 @@
 
     function makeTreeDesc(props) {
         let $html = '<article class="tree-details">';
+        if(typeof props.ang === 'undefined') {
+            props.ang = props.latin;
+        }
         $html += '<h4>' + props.latin + '</h4>';
         $html += '<p><strong>FR:</strong> ' + props.fr + '</p>';
         $html += '<p><strong>EN:</strong> ' + props.ang + '</p>';
