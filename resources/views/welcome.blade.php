@@ -15,17 +15,9 @@
 
     </head>
     <body>
-
+        <header><h1>Arbres de Montréal</h1></header>
         <div class="map"></div>
-        <div class="loading"><p>Loading...</p></div>
-        <div class="filter-control-holder"><input type="search" name="filter-text" id="filter-text" placeholder="search / cherchez"></div>
-
-
-<!--         <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.maps.key') }}&callback=initMap"
-    async defer></script>
-
--->
-
-
+        <div class="loading"><p>Chargement...</p></div>
+        <input type="search" name="filter-text" id="filter-text" placeholder="cherchez / search">
     </body>
 </html>

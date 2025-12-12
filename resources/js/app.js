@@ -16,14 +16,16 @@
 		zoom: 15 // starting zoom
 	});
 
+    // Add zoom and rotation controls to the map.
+    map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+
+
     map.addControl(new mapboxgl.GeolocateControl({
         positionOptions: {
             enableHighAccuracy: true
         }
-    }));
+    }), 'bottom-right');
 
-    // Add zoom and rotation controls to the map.
-    map.addControl(new mapboxgl.NavigationControl());
 
     map.on('load', function() {
         initialize();
