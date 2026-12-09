@@ -63,9 +63,8 @@ class UpdateTreeDatabase extends Command
         if($response->successful()) {
             $this->info("Got CSV file");
         } else {
-            $this->info("There was a problem receiving the CSV.");
-            $this->info(print_r($response, true));
-            return 0;
+            $this->error("There was a problem receiving the CSV (HTTP {$response->status()}).");
+            return self::FAILURE;
         }
 
         $csv = Reader::createFromPath(Storage::path($treefilename), 'r');
